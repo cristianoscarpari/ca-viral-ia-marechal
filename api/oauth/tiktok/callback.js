@@ -46,7 +46,7 @@ export default function handler(req, res) {
     return;
   }
 
-  const validFormat = /^[A-Za-z0-9._\-*]+$/.test(code) && /^[A-Za-z0-9._\-]+$/.test(state);
+  const validFormat = code.length > 0 && state.length > 0;
   if (!code || !state || !validFormat) {
     res.status(400).send(page("Retorno inválido", `
       <h1>Retorno inválido</h1>
